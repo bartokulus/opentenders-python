@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open public contracts · OpenTenders starter</title>
+<style>body{font:17px/1.6 system-ui;color:#122137;background:#faf8f4;max-width:950px;margin:auto;padding:5vw}a{color:#ae1828}h1{font-size:clamp(28px,6vw,58px);letter-spacing:-.05em;margin:.4em 0}main{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;background:white}td,th{padding:.65rem;border-bottom:1px solid #e4ded5}th{background:#0b192c;color:white}footer{margin-top:24px;font-size:14px}</style>
+<a href="https://opentendersapi.com/?utm_source=github">OpenTenders API ↗</a>
+<h1>Open public contracts</h1><main>Loading tenders…</main><footer></footer>
+<script type="module">
+const root=document.querySelector("main")
+try {
+ const response=await fetch("/api/tenders")
+ const result=await response.json()
+ if(!response.ok)throw Error()
+ document.querySelector("h1").textContent=result.meta.total+" open tenders"
+ const table=document.createElement("table")
+ table.innerHTML="<thead><tr><th>Country</th><th>Title</th><th>Buyer</th><th>Deadline</th></tr></thead><tbody></tbody>"
+ for(const team of result.data){
+  const row=table.tBodies[0].insertRow()
+  for(const key of ["country","title","buyer","deadline"]){const cell=row.insertCell();cell.textContent=team[key]??"—";if(key==="title"){const a=document.createElement("a");a.href="https://opentendersapi.com/notice/"+encodeURIComponent(team.id);a.textContent=team.title;cell.replaceChildren(a)}}
+ }
+ root.replaceChildren(table)
+ document.querySelector("footer").textContent="Check the original notice before bidding."
+}catch{root.textContent="Tenders unavailable. Check your server’s OpenTenders key and daily quota."}
+</script></html>

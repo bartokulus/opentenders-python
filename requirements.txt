@@ -1,0 +1,1 @@
+# The API handler uses only the Python standard library.

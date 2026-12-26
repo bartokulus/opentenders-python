@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opentenders-api-client"
+version = "1.0.0"
+description = "OpenTenders public procurement REST client for Python"
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = ["tenders","procurement","open-data","contracts"]
+[project.urls]
+Documentation = "https://opentendersapi.com/docs"
+Repository = "https://github.com/bartokulus/opentenders-python"
+[tool.setuptools]
+py-modules = ["opentenders_api_client"]
